@@ -1,14 +1,25 @@
+
 import mongoose from "mongoose";
 
-export const dbConnection = () => {
-  mongoose
-    .connect(process.env.MONGO_URI, {
-      dbName: "Restaurant",
-    })
-    .then(() => {
-      console.log("Connected to database!");
-    })
-    .catch((err) => {
-      console.log(`Some error occured while connecing to database: ${err}`);
-    });
+let connectionPromise = null;
+
+export const dbConnection = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(process.env.MONGO_URI, {
+        dbName: "Restaurant",
+        serverSelectionTimeoutMS: 10000,
+      })
+      .catch((err) => {
+        connectionPromise = null;
+        console.error("MongoDB connection failed:", err.message);
+        throw err;
+      });
+  }
+
+  return connectionPromise;
 };
