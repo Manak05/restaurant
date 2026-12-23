@@ -3,6 +3,7 @@ import { Toaster } from 'react-hot-toast';
 import Home from './Pages/Home';
 import NotFound from './Pages/NotFound';
 import Success from './Pages/Success';
+import BackToHome from './components/BackToHome';
 import './App.css'
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
           <Route path='/success' element={<Success/>}/>
           <Route path='*' element={<NotFound/>}/>
         </Routes>
+        <BackToHome />
         <Toaster/>
       </Router>
     </>

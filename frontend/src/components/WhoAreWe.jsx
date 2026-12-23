@@ -1,39 +1,29 @@
-import React from 'react'
-import {data} from '../restApi.json'
+import { data } from "../restApi.json";
 
 const WhoAreWe = () => {
   return (
-    <>
-      <section className='who_are_we' id='who_are_we'>
-        <div className="container">
-          <div className="text_banner">
-            {
-              data[0].who_we_are.slice(0,2).map(element=>(
-                <div className="card" key={element.id}>
-                  <h1 className='heading' style={{fontWeight: "300"}}>{element.number}</h1>
-                  <p>{element.title}</p>
-                </div>
-              ))
-            }
-          </div>
-          <div className="image_banner">
-            <img className='gradient_bg' src="center.svg" alt="gradientBg" />
-            <img src="whoweare.png" alt="food" />
-          </div>
-          <div className="text_banner">
-            {
-              data[0].who_we_are.slice(2).map(element=>(
-                <div className="card" key={element.id}>
-                  <h1 className='heading' style={{fontWeight: "300"}}>{element.number}</h1>
-                  <p>{element.title}</p>
-                </div>
-              ))
-            }
-          </div>
+    <section className="who_are_we" id="who_are_we">
+      <div className="stats-container" data-reveal>
+        <div className="stats-intro">
+          <p className="eyebrow">THE EXPERIENCE</p>
+          <h2 className="heading">Made with care.<br /><em>Remembered together.</em></h2>
         </div>
-        </section> 
-    </>
-  )
-}
+        <div className="stats-photo">
+          <img src="/whoweare.png" alt="A chef finishing a dish in the kitchen" loading="lazy" />
+          <span className="stats-photo-ring" />
+        </div>
+        <div className="stats-list">
+          {data[0].who_we_are.map((element) => (
+            <div className="stat" key={element.id}>
+              <strong>{element.number}</strong>
+              <span>{element.title}</span>
+            </div>
+          ))}
+          <p className="stats-note">Gather close. Stay a while.</p>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default WhoAreWe;

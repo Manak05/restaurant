@@ -7,10 +7,11 @@ import { dbConnection } from "./database/dbConnection.js";
 
 const app = express();
 dotenv.config({ path: "./config/config.env" });
+const frontendOrigin = process.env.FRONTEND_URL?.trim().replace(/\/+$/, "");
 
 app.use(
   cors({
-    origin: [process.env.FRONTEND_URL],
+    origin: frontendOrigin || false,
     methods: ["POST"],
     credentials: true,
   })

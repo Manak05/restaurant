@@ -14,3 +14,9 @@ The React Compiler is currently not compatible with SWC. See [this issue](https:
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Reservation API
+
+For local development, start the backend on port `4000` and run the frontend with `npm run dev`. Vite proxies `/api` requests to the local backend.
+
+For production, set `VITE_API_BASE_URL` to the origin of the deployed Express backend (for example, `https://your-backend.example.com`). Do not set it to the Vercel frontend URL unless that deployment also serves the Express API. Set the backend's `FRONTEND_URL` to the frontend origin.

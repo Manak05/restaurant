@@ -1,37 +1,33 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { HiOutlineArrowRight } from "react-icons/hi";
+import { Link } from "react-scroll";
+import { prefersReducedMotion } from "../utils/motion";
 
 const About = () => {
-  return (
-    <>
-      <section className="about" id="about">
-        <div className="container">
-          <div className="banner">
-            <div className="top">
-              <h1 className="heading">ABOUT US</h1>
-              <p>The only thing we're serious about is food.</p>
-            </div>
-            <p className="mid">
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-              Provident possimus optio adipisci dolores impedit illum iusto
-              perferendis, laudantium quod accusamus consequuntur consectetur,
-              tempore nulla error iure reiciendis dolorem assumenda.
-              Necessitatibus fugit asperiores totam rem esse exercitationem
-              iusto ipsum qui dolore ex, accusantium repellat mollitia
-              repellendus.
-            </p>
-            <a href="#menu">
-  Explore Menu <span><HiOutlineArrowRight /></span>
-</a>
+  const smoothScroll = !prefersReducedMotion();
 
-          </div>
-          <div className="banner">
-            <img src="about.png" alt="about" />
-          </div>
+  return (
+    <section className="about" id="about">
+      <div className="about-container" data-reveal>
+        <div className="about-image">
+          <img src="/about.png" alt="A colorful salad bowl with greens and grilled chicken" loading="lazy" />
+          <span className="image-caption">A little more than a meal</span>
         </div>
-      </section>
-    </>
+        <div className="about-copy">
+          <p className="eyebrow">OUR STORY</p>
+          <h2 className="heading">A sense of place.<br /><em>A taste of elsewhere.</em></h2>
+          <p className="about-lead">The best meals make you feel at home—and take you somewhere new.</p>
+          <p className="about-body">
+            At Zaafraan &amp; Saffron, the vivid soul of Indian cooking meets a
+            quieter, contemporary touch. Every plate begins with spices chosen
+            for their character, seasonal ingredients, and the care of a kitchen
+            that believes the details matter.
+          </p>
+          <Link to="menu" smooth={smoothScroll} duration={600} className="text-link">
+            MEET US AT THE TABLE <span aria-hidden="true">↗</span>
+          </Link>
+          <div className="about-signoff">With warmth, from our kitchen</div>
+        </div>
+      </div>
+    </section>
   );
 };
 
